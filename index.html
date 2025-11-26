@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Phone Addiction Purity Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #856404;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .score-display {
+            position: sticky;
+            top: 20px;
+            background-color: #f8f9fa;
+            border: 2px solid #333;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            z-index: 100;
+        }
+
+        .score-display h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stats {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ccc;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .questions-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .question-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .question-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .question-item input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .question-text {
+            flex: 1;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .question-number {
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            text-align: center;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1em;
+            cursor: pointer;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .share-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .share-modal.active {
+            display: flex;
+        }
+
+        .share-content {
+            background-color: white;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .share-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .share-url {
+            background-color: #f5f5f5;
+            padding: 15px;
+            margin: 20px 0;
+            word-break: break-all;
+            border: 1px solid #ddd;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .score-number {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The Phone Addiction Purity Test</h1>
+            <div class="subtitle">A self-assessment of digital dependence</div>
+        </header>
+
+        <div class="warning">
+            <strong>Caution:</strong> This is not a to-do list. Completion of all items on this test will likely result in carpal tunnel syndrome and a permanent hunchback.
+        </div>
+
+        <div class="score-display">
+            <h2>Your Purity Score</h2>
+            <div class="score-number" id="score">100</div>
+            <div class="stats">
+                <div id="comparison"></div>
+                <div id="total-tests" style="margin-top: 5px;"></div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p><strong>Instructions:</strong> Check the boxes of activities you have done. Your score decreases with each checked item. Higher scores indicate less phone addiction (more "purity").</p>
+        </div>
+
+        <ol class="questions-list" id="questions"></ol>
+
+        <div class="buttons">
+            <button onclick="resetTest()">Reset Test</button>
+            <button onclick="shareResults()" id="shareBtn" disabled>Share Results</button>
+        </div>
+
+        <footer>
+            <p>This test is for entertainment purposes only and is not a medical diagnosis.</p>
+            <p>If you're concerned about your phone usage, please consult a mental health professional.</p>
+        </footer>
+    </div>
+
+    <div class="share-modal" id="shareModal">
+        <div class="share-content">
+            <h2>Share Your Results</h2>
+            <p>Your Phone Addiction Purity Score: <strong id="shareScore"></strong></p>
+            <div class="share-url" id="shareUrl"></div>
+            <div class="buttons">
+                <button onclick="copyShareUrl()">Copy Link</button>
+                <button onclick="closeShareModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "Checked your phone within 5 minutes of waking up",
+            "Slept with your phone within arm's reach",
+            "Checked your phone during a meal",
+            "Used your phone while walking",
+            "Refreshed social media with no new notifications",
+            "Checked your phone during a conversation",
+            "Brought your phone to the bathroom",
+            "Felt your phone vibrate when it didn't (phantom vibration)",
+            "Checked your phone during a movie or TV show",
+            "Used your phone while waiting in line",
+            "Scrolled through your phone while lying in bed",
+            "Checked your phone immediately after waking up (before getting out of bed)",
+            "Used your phone during a workout",
+            "Checked social media more than 10 times in one day",
+            "Texted while walking across a street",
+            "Used your phone during a work/school meeting",
+            "Charged your phone next to your bed overnight",
+            "Felt anxious when your battery dropped below 20%",
+            "Checked your phone during a family gathering",
+            "Used your phone on the toilet for more than 5 minutes",
+            "Pretended to look at your phone to avoid talking to someone",
+            "Checked your phone within 30 seconds of receiving a notification",
+            "Used your phone during a date or romantic moment",
+            "Scrolled on your phone instead of sleeping when tired",
+            "Checked your phone during a religious service or ceremony",
+            "Had someone complain about your phone usage",
+            "Missed what someone said because you were on your phone",
+            "Used your phone while someone was directly talking to you",
+            "Felt panic when you couldn't find your phone",
+            "Checked your phone during a theater performance or concert",
+            "Used your phone while driving (at a stoplight)",
+            "Canceled plans to stay home and use your phone",
+            "Felt genuine distress when your phone died",
+            "Checked Instagram/TikTok/Twitter first thing in the morning",
+            "Used your phone for over 4 hours of screen time in a day",
+            "Opened an app immediately after closing it",
+            "Checked your phone during a job interview",
+            "Used your phone while someone was crying or upset",
+            "Walked into something while looking at your phone",
+            "Refreshed your email obsessively waiting for a response",
+            "Used your phone during an important life event",
+            "Felt jealous seeing others' social media posts",
+            "Posted something you later regretted",
+            "Stayed up past 2am scrolling on your phone",
+            "Checked your phone during a medical appointment",
+            "Used your phone for over 5 hours of screen time in a day",
+            "Lied about your screen time usage",
+            "Argued with someone about your phone usage",
+            "Used your phone while actively driving (not at a light)",
+            "Declined a social invitation to scroll on your phone",
+            "Felt the need to document an experience instead of living it",
+            "Checked your phone during sex or intimate moments",
+            "Prioritized charging your phone over other basic needs",
+            "Used your phone while eating alone to avoid feeling lonely",
+            "Felt envious of someone else's online life",
+            "Compared yourself negatively to people on social media",
+            "Turned down your phone brightness to hide you're using it",
+            "Used your phone for over 6 hours of screen time in a day",
+            "Checked social media of an ex or someone you're avoiding",
+            "Doom-scrolled for over an hour straight",
+            "Used your phone to avoid dealing with emotions",
+            "Brought a charger 'just in case' for a short outing",
+            "Missed an important deadline because you were on your phone",
+            "Used your phone during a funeral or memorial service",
+            "Faked an emergency call/text to leave a situation",
+            "Felt physical withdrawal symptoms without your phone",
+            "Used your phone for over 7 hours of screen time in a day",
+            "Ruined a relationship (romantic or friendship) due to phone usage",
+            "Driven while actively scrolling or texting",
+            "Caused an accident or near-accident due to phone use",
+            "Ignored a loved one's request to put your phone away",
+            "Used your phone during an emergency situation instead of helping",
+            "Chose scrolling over showering or basic hygiene",
+            "Used your phone for over 8 hours of screen time in a day",
+            "Called in sick to work/school to stay on your phone",
+            "Spent money you couldn't afford on in-app purchases or online shopping",
+            "Lost a job or failed a class due to phone distraction",
+            "Damaged a relationship with a parent/child over phone use",
+            "Used your phone while holding a baby or small child",
+            "Skipped meals because you were too engrossed in your phone",
+            "Used your phone during a therapy or counseling session",
+            "Felt depressed or anxious directly because of social media",
+            "Cyberstalked someone obsessively",
+            "Sent a message you deeply regret while emotional",
+            "Used your phone for over 10 hours of screen time in a day",
+            "Lied to get out of something to use your phone instead",
+            "Ignored someone having a medical emergency to use your phone",
+            "Gotten injured because you were distracted by your phone",
+            "Chosen your phone over sleep for an entire night",
+            "Used your phone during a natural disaster or crisis",
+            "Damaged your physical health (neck, eyes, hands) from phone overuse",
+            "Had a panic attack when separated from your phone",
+            "Used your phone for over 12 hours of screen time in a day",
+            "Stolen or borrowed money to pay for phone service/apps",
+            "Harmed yourself or others in a car accident while using your phone",
+            "Lost custody, housing, or financial stability due to phone addiction",
+            "Used your phone instead of calling for help in a life-threatening situation",
+            "Experienced suicidal thoughts related to social media",
+            "Used your phone for over 15 hours of screen time in a day",
+            "Required professional intervention for phone addiction"
+        ];
+
+        let currentScore = 100;
+
+        // Initialize the test
+        function initTest() {
+            const questionsList = document.getElementById('questions');
+
+            questions.forEach((question, index) => {
+                const li = document.createElement('li');
+                li.className = 'question-item';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.id = `q${index}`;
+                checkbox.addEventListener('change', updateScore);
+
+                const label = document.createElement('label');
+                label.htmlFor = `q${index}`;
+                label.className = 'question-text';
+                label.innerHTML = `<span class="question-number">${index + 1}.</span>${question}`;
+
+                li.appendChild(checkbox);
+                li.appendChild(label);
+                questionsList.appendChild(li);
+            });
+
+            // Check if there's a shared score in the URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const sharedScore = urlParams.get('score');
+            if (sharedScore) {
+                showSharedScore(sharedScore);
+            }
+
+            updateStats();
+        }
+
+        function updateScore() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+            currentScore = 100 - checkedCount;
+
+            document.getElementById('score').textContent = currentScore;
+            document.getElementById('shareBtn').disabled = checkedCount === 0;
+
+            updateComparison();
+        }
+
+        function updateStats() {
+            const stats = getStats();
+            const totalTestsDiv = document.getElementById('total-tests');
+            totalTestsDiv.textContent = `Total tests taken: ${stats.totalTests}`;
+        }
+
+        function updateComparison() {
+            const stats = getStats();
+            const comparisonDiv = document.getElementById('comparison');
+
+            if (stats.totalTests > 0) {
+                const avgScore = stats.averageScore;
+                const diff = currentScore - avgScore;
+                const diffText = diff > 0 ? `${diff.toFixed(1)} points more pure` : `${Math.abs(diff).toFixed(1)} points less pure`;
+                comparisonDiv.textContent = `Average score: ${avgScore.toFixed(1)} (You're ${diffText})`;
+            } else {
+                comparisonDiv.textContent = 'Be the first to complete the test!';
+            }
+        }
+
+        function resetTest() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+            updateScore();
+        }
+
+        function shareResults() {
+            // Save score to stats
+            saveScore(currentScore);
+
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = `${baseUrl}?score=${currentScore}`;
+
+            document.getElementById('shareScore').textContent = currentScore;
+            document.getElementById('shareUrl').textContent = shareUrl;
+            document.getElementById('shareModal').classList.add('active');
+
+            updateStats();
+            updateComparison();
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        function copyShareUrl() {
+            const shareUrl = document.getElementById('shareUrl').textContent;
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+
+        function showSharedScore(score) {
+            setTimeout(() => {
+                alert(`Someone shared their score with you: ${score}/100`);
+            }, 500);
+        }
+
+        // Stats management using localStorage
+        function getStats() {
+            const scores = JSON.parse(localStorage.getItem('phoneAddictionScores') || '[]');
+            const totalTests = scores.length;
+            const averageScore = totalTests > 0
+                ? scores.reduce((sum, score) => sum + score, 0) / totalTests
+                : 0;
+
+            return { totalTests, averageScore };
+        }
+
+        function saveScore(score) {
+            const scores = JSON.parse(localStorage.getItem('phoneAddictionScores') || '[]');
+            scores.push(score);
+            localStorage.setItem('phoneAddictionScores', JSON.stringify(scores));
+        }
+
+        // Initialize on load
+        initTest();
+    </script>
+</body>
+</html>
