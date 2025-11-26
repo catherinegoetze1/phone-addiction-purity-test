@@ -5,106 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Phone Addiction Purity Test</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            font-family: Georgia, 'Times New Roman', serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+            color: #000;
+            background-color: #fff;
             padding: 20px;
+            margin: 0;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto;
-            background-color: white;
-            padding: 40px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         header {
             text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #333;
-            padding-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
+            font-size: 28px;
+            margin-bottom: 8px;
             font-weight: normal;
         }
 
         .subtitle {
+            font-size: 14px;
             font-style: italic;
             color: #666;
-            margin-bottom: 20px;
         }
 
         .warning {
-            background-color: #fff3cd;
-            border: 1px solid #856404;
-            padding: 15px;
+            background-color: #ffffcc;
+            padding: 10px;
             margin: 20px 0;
             font-style: italic;
+            font-size: 14px;
         }
 
-        .score-display {
-            position: sticky;
-            top: 20px;
-            background-color: #f8f9fa;
-            border: 2px solid #333;
-            padding: 20px;
-            margin-bottom: 30px;
-            text-align: center;
-            z-index: 100;
-        }
-
-        .score-display h2 {
-            font-size: 1.5em;
-            margin-bottom: 10px;
-        }
-
-        .score-number {
-            font-size: 3em;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .stats {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #ccc;
-            font-size: 0.9em;
-            color: #666;
+        .instructions {
+            margin: 20px 0;
+            font-size: 14px;
         }
 
         .questions-list {
             list-style: none;
-            margin: 20px 0;
+            margin: 0;
+            padding: 0;
         }
 
         .question-item {
-            padding: 12px;
-            border-bottom: 1px solid #eee;
+            padding: 8px 0;
             display: flex;
             align-items: flex-start;
         }
 
-        .question-item:hover {
-            background-color: #f8f9fa;
-        }
-
         .question-item input[type="checkbox"] {
-            margin-right: 12px;
-            margin-top: 4px;
-            width: 18px;
-            height: 18px;
+            margin-right: 10px;
+            margin-top: 2px;
             cursor: pointer;
         }
 
@@ -112,42 +71,31 @@
             flex: 1;
             cursor: pointer;
             user-select: none;
-        }
-
-        .question-number {
-            font-weight: bold;
-            margin-right: 8px;
+            font-size: 14px;
         }
 
         .buttons {
             margin-top: 30px;
+            margin-bottom: 30px;
             text-align: center;
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
         }
 
         button {
-            background-color: #333;
+            background-color: #0066cc;
             color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 1em;
+            border: 1px solid #0052a3;
+            padding: 8px 20px;
+            font-size: 14px;
             cursor: pointer;
-            font-family: Georgia, 'Times New Roman', serif;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 5px;
         }
 
         button:hover {
-            background-color: #555;
+            background-color: #0052a3;
         }
 
-        button:disabled {
-            background-color: #ccc;
-            cursor: not-allowed;
-        }
-
-        .share-modal {
+        .score-modal {
             display: none;
             position: fixed;
             top: 0;
@@ -160,52 +108,68 @@
             align-items: center;
         }
 
-        .share-modal.active {
+        .score-modal.active {
             display: flex;
         }
 
-        .share-content {
+        .score-content {
             background-color: white;
-            padding: 30px;
+            padding: 40px;
             max-width: 500px;
             width: 90%;
             text-align: center;
+            border: 1px solid #ccc;
         }
 
-        .share-content h2 {
+        .score-content h2 {
             margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .score-number {
+            font-size: 72px;
+            font-weight: bold;
+            color: #000;
+            margin: 20px 0;
+        }
+
+        .stats {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            font-size: 14px;
+            color: #666;
         }
 
         .share-url {
             background-color: #f5f5f5;
-            padding: 15px;
-            margin: 20px 0;
+            padding: 10px;
+            margin: 15px 0;
             word-break: break-all;
             border: 1px solid #ddd;
             font-family: monospace;
-            font-size: 0.9em;
+            font-size: 12px;
         }
 
         footer {
             margin-top: 40px;
             text-align: center;
-            font-size: 0.9em;
+            font-size: 12px;
             color: #666;
-            border-top: 1px solid #eee;
             padding-top: 20px;
         }
 
         @media (max-width: 600px) {
-            .container {
-                padding: 20px;
+            body {
+                padding: 10px;
             }
 
             h1 {
-                font-size: 1.8em;
+                font-size: 24px;
             }
 
             .score-number {
-                font-size: 2em;
+                font-size: 48px;
             }
         }
     </style>
@@ -221,24 +185,14 @@
             <strong>Caution:</strong> This is not a to-do list. Completion of all items on this test will likely result in carpal tunnel syndrome and a permanent hunchback.
         </div>
 
-        <div class="score-display">
-            <h2>Your Purity Score</h2>
-            <div class="score-number" id="score">100</div>
-            <div class="stats">
-                <div id="comparison"></div>
-                <div id="total-tests" style="margin-top: 5px;"></div>
-            </div>
-        </div>
-
         <div class="instructions">
-            <p><strong>Instructions:</strong> Check the boxes of activities you have done. Your score decreases with each checked item. Higher scores indicate less phone addiction (more "purity").</p>
+            <p><strong>Instructions:</strong> Click on every item you have done. Your purity score will be calculated when you click "Get My Score" at the bottom.</p>
         </div>
 
         <ol class="questions-list" id="questions"></ol>
 
         <div class="buttons">
-            <button onclick="resetTest()">Reset Test</button>
-            <button onclick="shareResults()" id="shareBtn" disabled>Share Results</button>
+            <button onclick="calculateScore()">Get My Score</button>
         </div>
 
         <footer>
@@ -247,14 +201,22 @@
         </footer>
     </div>
 
-    <div class="share-modal" id="shareModal">
-        <div class="share-content">
-            <h2>Share Your Results</h2>
-            <p>Your Phone Addiction Purity Score: <strong id="shareScore"></strong></p>
-            <div class="share-url" id="shareUrl"></div>
+    <div class="score-modal" id="scoreModal">
+        <div class="score-content">
+            <h2>Your Phone Addiction Purity Score</h2>
+            <div class="score-number" id="scoreDisplay">100</div>
+            <div class="stats">
+                <div id="comparison"></div>
+                <div id="totalTests" style="margin-top: 10px;"></div>
+            </div>
+            <div style="margin-top: 25px;">
+                <p style="font-size: 14px; margin-bottom: 15px;">Share your results:</p>
+                <div class="share-url" id="shareUrl"></div>
+            </div>
             <div class="buttons">
                 <button onclick="copyShareUrl()">Copy Link</button>
-                <button onclick="closeShareModal()">Close</button>
+                <button onclick="retakeTest()">Retake Test</button>
+                <button onclick="closeScoreModal()">Close</button>
             </div>
         </div>
     </div>
@@ -363,8 +325,6 @@
             "Required professional intervention for phone addiction"
         ];
 
-        let currentScore = 100;
-
         // Initialize the test
         function initTest() {
             const questionsList = document.getElementById('questions');
@@ -376,12 +336,11 @@
                 const checkbox = document.createElement('input');
                 checkbox.type = 'checkbox';
                 checkbox.id = `q${index}`;
-                checkbox.addEventListener('change', updateScore);
 
                 const label = document.createElement('label');
                 label.htmlFor = `q${index}`;
                 label.className = 'question-text';
-                label.innerHTML = `<span class="question-number">${index + 1}.</span>${question}`;
+                label.innerHTML = `${index + 1}. ${question}`;
 
                 li.appendChild(checkbox);
                 li.appendChild(label);
@@ -392,66 +351,56 @@
             const urlParams = new URLSearchParams(window.location.search);
             const sharedScore = urlParams.get('score');
             if (sharedScore) {
-                showSharedScore(sharedScore);
+                setTimeout(() => {
+                    alert(`Someone shared their Phone Addiction Purity Score with you: ${sharedScore}/100`);
+                }, 500);
             }
-
-            updateStats();
         }
 
-        function updateScore() {
+        function calculateScore() {
             const checkboxes = document.querySelectorAll('input[type="checkbox"]');
             const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
-            currentScore = 100 - checkedCount;
+            const score = 100 - checkedCount;
 
-            document.getElementById('score').textContent = currentScore;
-            document.getElementById('shareBtn').disabled = checkedCount === 0;
+            // Save score to stats
+            saveScore(score);
 
-            updateComparison();
-        }
+            // Display score in modal
+            document.getElementById('scoreDisplay').textContent = score;
 
-        function updateStats() {
+            // Update stats
             const stats = getStats();
-            const totalTestsDiv = document.getElementById('total-tests');
+            const totalTestsDiv = document.getElementById('totalTests');
             totalTestsDiv.textContent = `Total tests taken: ${stats.totalTests}`;
-        }
 
-        function updateComparison() {
-            const stats = getStats();
             const comparisonDiv = document.getElementById('comparison');
-
-            if (stats.totalTests > 0) {
+            if (stats.totalTests > 1) {
                 const avgScore = stats.averageScore;
-                const diff = currentScore - avgScore;
+                const diff = score - avgScore;
                 const diffText = diff > 0 ? `${diff.toFixed(1)} points more pure` : `${Math.abs(diff).toFixed(1)} points less pure`;
                 comparisonDiv.textContent = `Average score: ${avgScore.toFixed(1)} (You're ${diffText})`;
             } else {
-                comparisonDiv.textContent = 'Be the first to complete the test!';
+                comparisonDiv.textContent = 'You\'re the first to take this test!';
             }
+
+            // Generate share URL
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = `${baseUrl}?score=${score}`;
+            document.getElementById('shareUrl').textContent = shareUrl;
+
+            // Show modal
+            document.getElementById('scoreModal').classList.add('active');
         }
 
-        function resetTest() {
+        function closeScoreModal() {
+            document.getElementById('scoreModal').classList.remove('active');
+        }
+
+        function retakeTest() {
             const checkboxes = document.querySelectorAll('input[type="checkbox"]');
             checkboxes.forEach(cb => cb.checked = false);
-            updateScore();
-        }
-
-        function shareResults() {
-            // Save score to stats
-            saveScore(currentScore);
-
-            const baseUrl = window.location.href.split('?')[0];
-            const shareUrl = `${baseUrl}?score=${currentScore}`;
-
-            document.getElementById('shareScore').textContent = currentScore;
-            document.getElementById('shareUrl').textContent = shareUrl;
-            document.getElementById('shareModal').classList.add('active');
-
-            updateStats();
-            updateComparison();
-        }
-
-        function closeShareModal() {
-            document.getElementById('shareModal').classList.remove('active');
+            closeScoreModal();
+            window.scrollTo(0, 0);
         }
 
         function copyShareUrl() {
@@ -459,12 +408,6 @@
             navigator.clipboard.writeText(shareUrl).then(() => {
                 alert('Link copied to clipboard!');
             });
-        }
-
-        function showSharedScore(score) {
-            setTimeout(() => {
-                alert(`Someone shared their score with you: ${score}/100`);
-            }, 500);
         }
 
         // Stats management using localStorage
